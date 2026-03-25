@@ -13,7 +13,7 @@ const [lastCount, setLastCount] = useState(0);
 useEffect(() => {
   const fetchEarnings = async () => {
     try {
-      const res = await fetch("http://localhost:5000/earnings");
+      const res = await fetch("https://vawashbackend.onrender.com/earnings");
       const result = await res.json();
 
       // 🔔 Detect new completed job

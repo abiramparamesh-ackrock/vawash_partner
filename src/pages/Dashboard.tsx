@@ -39,7 +39,7 @@ const Dashboard = () => {
       const { latitude, longitude } = pos.coords;
 
       // send to backend
-      await fetch("http://localhost:5000/partner-location", {
+      await fetch("https://vawashbackend.onrender.com/partner-location", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -58,7 +58,7 @@ const Dashboard = () => {
 
 
 useEffect(() => {
-  fetch("http://localhost:5000/rides")
+ fetch("https://vawashbackend.onrender.com/rides")
     .then(res => res.json())
     .then(data => setRides(data));
 }, []);
@@ -68,7 +68,7 @@ const acceptRide = async (id) => {
     method: "POST",
   });
 
-  const res = await fetch("http://localhost:5000/rides");
+  const res = await fetch("https://vawashbackend.onrender.com/rides");
   const data = await res.json();
   setRides(data);
 };
