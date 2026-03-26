@@ -56,16 +56,22 @@ const Dashboard = () => {
 }, []);
 
 
-
 useEffect(() => {
- fetch("https://vawashbackend.onrender.com/rides")
-    .then(res => res.json())
-    .then(data => setRides(data));
+  const fetchRides = async () => {
+    const res = await fetch("https://vawashbackend.onrender.com/rides");
+    const data = await res.json();
+    setRides(data);
+  };
+
+  fetchRides();
+
+  const interval = setInterval(fetchRides, 3000); // every 3 sec
+
+  return () => clearInterval(interval);
 }, []);
 
 const acceptRide = async (id) => {
-  await fetch(`http://localhost:5000/accept/${id}`, {
-    method: "POST",
+await fetch(`https://vawashbackend.onrender.com/accept/${id}`, {    method: "POST",
   });
 
   const res = await fetch("https://vawashbackend.onrender.com/rides");
@@ -183,13 +189,14 @@ const acceptRide = async (id) => {
     {/* Complete Button */}
     <button
       onClick={async () => {
-        await fetch(`http://10.113.104.157:5000/complete/${ride.id}`, {
-          method: "POST"
+await fetch(`https://vawashbackend.onrender.com/complete/${ride.id}`, {          method: "POST"
         });
 
         alert("Job Completed ✅");
-        window.location.reload();
-      }}
+const res = await fetch("https://vawashbackend.onrender.com/rides");
+const data = await res.json();
+setRides(data);
+}}
       className="flex items-center gap-2 px-4 py-2 text-white rounded 
                  bg-orange-600 hover:to-cyan-700 leading-none"
     >
