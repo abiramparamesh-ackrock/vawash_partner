@@ -3,10 +3,6 @@ import { Droplets, Zap, IndianRupee, CheckCircle2 } from "lucide-react";
 import PartnerBottomNav from "@/components/PartnerBottomNav";
 // import OrderNotification from "@/components/OrderNotification";
 import { MapPin, CheckCircle } from "lucide-react";
-
-
-
-
 const openDirection = (ride) => {
   // ✅ If coords available → exact navigation
   if (ride.lat && ride.lng) {
@@ -79,19 +75,6 @@ await fetch(`https://vawashbackend.onrender.com/accept/${id}`, {    method: "POS
   setRides(data);
 };
 
-  // const mockOrder = {
-  //   id: "ORD-1042",
-  //   customerName: "Rahul Sharma",
-  //   package: "Premium Wash",
-  //   price: 399,
-  //   distance: "2.3 km",
-  //   address: "HSR Layout, Sector 2, Bengaluru",
-  //   bikeModel: "Royal Enfield Classic 350",
-  // };
-// showOrder ? (
-//   <OrderNotification ... />
-// )
-
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
@@ -160,7 +143,7 @@ await fetch(`https://vawashbackend.onrender.com/accept/${id}`, {    method: "POS
         <p><b>Price:</b> ₹{ride.price}</p>
         <p><b>Status:</b> {ride.status}</p>
         <p><b>Location:</b> {ride.location}</p>
-
+        <p><b>Contact:</b> {ride.phone}</p>
         {/* ✅ PENDING → Accept only */}
 {ride.status === "pending" && (
   <button
